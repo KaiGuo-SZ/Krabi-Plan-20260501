@@ -1,0 +1,1099 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>甲米旅行计划书（BKK ⇄ Krabi）</title>
+  <link rel="preload" as="image" href="图片/首页.jpg" />
+  <link rel="preload" as="image" href="图片/RailayBeach.jpg" />
+  <link rel="preload" as="image" href="图片/HongIsland.jpg" />
+  <link rel="preload" as="image" href="图片/镜湖.jpg" />
+  <link rel="preload" as="image" href="图片/KuanNomSaow.jpg" />
+  <link rel="preload" as="image" href="图片/KhaothongHill.jpg" />
+  <link rel="preload" as="image" href="图片/结尾.jpg" />
+  <style>
+    :root{
+      --bg0:#f6f7ff;
+      --bg1:#eef9ff;
+      --ink:#0f172a;
+      --muted:#64748b;
+      --line: rgba(15, 23, 42, .10);
+      --paper:#ffffff;
+      --shadow: 0 22px 70px rgba(15, 23, 42, .12);
+      --r: 18px;
+      --r2: 26px;
+      --pad: 10px;
+      --blue:#2563eb;
+      --sky:#38bdf8;
+      --mint:#10b981;
+      --violet:#a855f7;
+      --sun:#f59e0b;
+      --rose:#fb7185;
+    }
+    *{box-sizing:border-box}
+    html, body{height:100%}
+    body{
+      margin:0;
+      color:var(--ink);
+      font-family: ui-sans-serif, system-ui, -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+      background:
+        radial-gradient(900px 520px at 10% 10%, rgba(168,85,247,.18), transparent 60%),
+        radial-gradient(980px 520px at 90% 0%, rgba(37,99,235,.14), transparent 62%),
+        radial-gradient(980px 620px at 60% 110%, rgba(16,185,129,.12), transparent 62%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
+      overflow:hidden;
+    }
+
+    .deck{
+      height:100%;
+      display:flex;
+      overflow-x:auto;
+      overflow-y:hidden;
+      scroll-snap-type:x mandatory;
+      -webkit-overflow-scrolling:touch;
+      scroll-behavior:smooth;
+      padding: 10px 0;
+    }
+    .deck::-webkit-scrollbar{height:10px}
+    .deck::-webkit-scrollbar-thumb{background:rgba(15,23,42,.18);border-radius:999px}
+    .deck::-webkit-scrollbar-track{background:rgba(15,23,42,.06)}
+
+    .slide{
+      flex:0 0 100vw;
+      height:100%;
+      scroll-snap-align:start;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding: 6px 8px;
+    }
+
+    .frame{
+      width:min(1280px, calc(100vw - 16px));
+      height:min(780px, calc(100vh - 12px));
+      background: var(--paper);
+      border:1px solid rgba(15,23,42,.12);
+      border-radius: 34px;
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+
+    .blob{
+      position:absolute;
+      width: 520px;
+      height: 520px;
+      border-radius: 999px;
+      opacity:.55;
+      pointer-events:none;
+      filter: saturate(1.08);
+    }
+    .blob.a{
+      right:-220px;
+      top:-240px;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(37,99,235,.42), transparent 60%),
+        radial-gradient(circle at 70% 70%, rgba(168,85,247,.34), transparent 62%);
+    }
+    .blob.b{
+      left:-260px;
+      bottom:-260px;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(16,185,129,.34), transparent 62%),
+        radial-gradient(circle at 70% 70%, rgba(56,189,248,.26), transparent 60%);
+    }
+
+    .content{
+      position:absolute;
+      inset:0;
+      padding: var(--pad);
+      display:grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 10px;
+    }
+
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border:1px solid rgba(15,23,42,.10);
+      border-radius: 18px;
+      background: rgba(255,255,255,.86);
+      backdrop-filter: blur(10px);
+    }
+    .title{
+      display:flex;
+      align-items:baseline;
+      gap: 10px;
+      min-width:0;
+    }
+    .title .h{
+      font-weight: 950;
+      letter-spacing:.2px;
+      font-size: 14px;
+      white-space:nowrap;
+    }
+    .title .s{
+      color: var(--muted);
+      font-size: 12px;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+    .meta{
+      display:flex;
+      flex-wrap:wrap;
+      gap: 8px;
+      justify-content:flex-end;
+    }
+
+    .tag{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(15,23,42,.10);
+      background: #fff;
+      color: rgba(15,23,42,.74);
+      font-size: 12px;
+      white-space:nowrap;
+    }
+    .dot{
+      width:10px;height:10px;border-radius:999px;display:inline-block;flex:0 0 auto;
+      background: var(--blue);
+    }
+    .tag.b .dot{background: var(--violet)}
+    .tag.c .dot{background: var(--mint)}
+    .tag.w .dot{background: var(--sun)}
+    .tag.s .dot{background: var(--sky)}
+    .tag.r .dot{background: var(--rose)}
+
+    .grid{
+      min-height:0;
+      display:grid;
+      grid-template-columns: 1.08fr .92fr;
+      gap: 10px;
+    }
+    @media (max-width: 980px){
+      .grid{grid-template-columns: 1fr}
+    }
+
+    .card{
+      min-height:0;
+      border:1px solid rgba(15,23,42,.10);
+      border-radius: var(--r2);
+      background: rgba(255,255,255,.92);
+      overflow:hidden;
+    }
+    .card .hd{
+      padding: 10px 10px 8px;
+      border-bottom:1px solid rgba(15,23,42,.08);
+      background: rgba(248,250,252,.92);
+      display:flex;
+      align-items:baseline;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .card .hd .h{
+      font-weight: 950;
+      letter-spacing:.2px;
+      font-size: 14px;
+    }
+    .card .hd .k{
+      color: var(--muted);
+      font-size: 12px;
+      white-space:nowrap;
+    }
+    .card .bd{
+      padding: 10px;
+      display:grid;
+      gap: 8px;
+      min-height:0;
+    }
+    .stack{
+      display:grid;
+      gap: 10px;
+      min-height:0;
+    }
+
+    .hero{
+      border-radius: var(--r2);
+      border:1px solid rgba(15,23,42,.10);
+      overflow:hidden;
+      position:relative;
+      min-height: 100%;
+      background: #f8fafc;
+    }
+    .hero img{
+      width:100%;
+      height:100%;
+      object-fit: cover;
+      display:block;
+      filter: saturate(1.05) contrast(1.05);
+      transform: scale(1.02);
+    }
+    .hero .overlay{
+      position:absolute;
+      inset:0;
+      background:
+        linear-gradient(90deg, rgba(15,23,42,.55), rgba(15,23,42,.12) 62%, rgba(15,23,42,.02));
+    }
+    .hero .cap{
+      position:absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      display:grid;
+      gap: 8px;
+      z-index: 2;
+    }
+    .hero .cap h1{
+      margin:0;
+      font-size: clamp(22px, 3vw, 40px);
+      letter-spacing:.2px;
+      line-height: 1.08;
+      font-weight: 980;
+      color:#fff;
+      text-shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    .hero .cap p{
+      margin:0;
+      font-size: 13px;
+      color: rgba(255,255,255,.86);
+      max-width: 62ch;
+    }
+    .stickers{
+      display:flex;
+      flex-wrap:wrap;
+      gap: 8px;
+    }
+    .sticker{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 8px 10px;
+      border-radius: 16px;
+      border:1px solid rgba(255,255,255,.22);
+      background: rgba(255,255,255,.14);
+      color: rgba(255,255,255,.92);
+      font-size: 12px;
+      backdrop-filter: blur(10px);
+      max-width: 100%;
+    }
+    .sticker svg{width:14px;height:14px;flex:0 0 auto}
+
+    .list{
+      margin:0;
+      padding:0;
+      list-style:none;
+      display:grid;
+      gap: 9px;
+    }
+    .item{
+      display:grid;
+      grid-template-columns: 86px 1fr;
+      gap: 10px;
+      align-items:start;
+      padding: 8px 10px;
+      border-radius: 18px;
+      border:1px solid rgba(15,23,42,.10);
+      background: rgba(248,250,252,.92);
+    }
+    .time{
+      font-variant-numeric: tabular-nums;
+      font-weight: 950;
+      letter-spacing:.2px;
+      color: rgba(15,23,42,.92);
+      white-space:nowrap;
+    }
+    .txt{
+      font-size: 13px;
+      color: rgba(15,23,42,.88);
+    }
+    .sub{
+      margin-top:4px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .pills{
+      display:flex;
+      flex-wrap:wrap;
+      gap: 8px;
+    }
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(15,23,42,.10);
+      background:#fff;
+      color: rgba(15,23,42,.76);
+      font-size: 12px;
+      white-space:nowrap;
+    }
+    .pill i{width:10px;height:10px;border-radius:999px;display:inline-block;flex:0 0 auto;background: var(--blue)}
+    .pill.b i{background: var(--violet)}
+    .pill.c i{background: var(--mint)}
+    .pill.w i{background: var(--sun)}
+    .pill.s i{background: var(--sky)}
+    .pill.r i{background: var(--rose)}
+
+    table{
+      width:100%;
+      border-collapse: collapse;
+      border:1px solid rgba(15,23,42,.10);
+      border-radius: 18px;
+      overflow:hidden;
+      font-size: 13px;
+      background: #fff;
+    }
+    th, td{
+      padding: 10px 10px;
+      border-bottom:1px solid rgba(15,23,42,.10);
+      vertical-align: top;
+    }
+    th{
+      text-align:left;
+      color: var(--muted);
+      background: rgba(248,250,252,.92);
+      font-weight: 950;
+    }
+    tr:last-child td{border-bottom:none}
+    .sum{font-weight: 980}
+
+    .bottombar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border:1px solid rgba(15,23,42,.10);
+      border-radius: 18px;
+      background: rgba(255,255,255,.86);
+      backdrop-filter: blur(10px);
+    }
+    .hint{
+      color: var(--muted);
+      font-size: 12px;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+    .progress{
+      display:flex;
+      gap: 8px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+      align-items:center;
+    }
+    .pbtn{
+      width:10px;height:10px;border-radius:999px;border:1px solid rgba(15,23,42,.20);
+      background: rgba(15,23,42,.08);
+      cursor:pointer;
+      padding:0;
+    }
+    .pbtn[aria-current="true"]{
+      width: 32px;
+      border-color: rgba(15,23,42,.12);
+      background: linear-gradient(90deg, rgba(37,99,235,.92), rgba(168,85,247,.86));
+    }
+
+    .nav{
+      position: fixed;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      display:grid;
+      gap:10px;
+      z-index:10;
+    }
+    .btn{
+      appearance:none;
+      border:1px solid rgba(15,23,42,.14);
+      background: rgba(255,255,255,.94);
+      color: rgba(15,23,42,.90);
+      border-radius: 16px;
+      padding: 10px 12px;
+      cursor:pointer;
+      font-weight: 950;
+      letter-spacing:.2px;
+      min-width: 92px;
+      text-align:center;
+      box-shadow: 0 10px 26px rgba(15,23,42,.10);
+    }
+    .btn:active{transform: translateY(1px)}
+    .btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+
+    @media (max-width: 640px){
+      .nav{right: 10px}
+      .btn{min-width: 78px; padding: 10px 10px}
+      .item{grid-template-columns: 74px 1fr}
+      .time{font-size: 12px}
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      .deck{scroll-behavior:auto}
+    }
+
+    @media print{
+      body{overflow:visible;background:#fff}
+      .nav{display:none}
+      .deck{overflow:visible;display:block;padding:0}
+      .slide{height:auto;page-break-after:always;padding:0}
+      .frame{height:auto;border:none;box-shadow:none;border-radius:0}
+      .content{position:relative;inset:auto;padding:16px}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="nav" aria-label="翻页导航">
+    <button class="btn" type="button" id="prevBtn">上一页</button>
+    <button class="btn" type="button" id="nextBtn">下一页</button>
+  </div>
+
+  <div class="deck" id="deck" aria-label="旅行计划幻灯片">
+    <section class="slide" id="s1" aria-label="封面">
+      <div class="frame">
+        <div class="blob a" aria-hidden="true"></div>
+        <div class="blob b" aria-hidden="true"></div>
+        <div class="content">
+          <div class="hero" style="min-height: 100%;">
+            <img src="图片/首页.jpg" alt="首页" loading="eager" />
+            <div class="overlay" aria-hidden="true"></div>
+            <div class="cap">
+              <h1>甲米旅行计划书 · 4天3夜</h1>
+              <p>BKK ⇄ Krabi · 5/2–5/5 · 4人 · 基地：Ao Nang · 主线：宏岛 / Railay / 镜湖</p>
+              <div class="stickers">
+                <span class="sticker">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a8 8 0 0 0-8 8c0 6 8 12 8 12s8-6 8-12a8 8 0 0 0-8-8zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>
+                  住宿：Aonang Dugong
+                </span>
+                <span class="sticker">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M21 16.5a.9.9 0 0 1-1.35.78l-5.05-2.92a1 1 0 0 0-1 0l-2.1 1.22a1 1 0 0 1-1.5-.86V12l-5-2.88A.9.9 0 0 1 4.35 7.5l16.3 9z"/></svg>
+                  行程策略：两天主线 + 两天缓冲
+                </span>
+                <span class="sticker">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M5 4h14v2H5V4zm2 4h10l2 12H5L7 8zm3 3v6h2v-6h-2zm4 0v6h2v-6h-2z"/></svg>
+                  风格：年轻活力，节奏不赶
+                </span>
+              </div>
+              <div class="pills">
+                <span class="pill a"><i></i>DAY1 抵达 + 订团</span>
+                <span class="pill s"><i></i>DAY2 宏岛出海</span>
+                <span class="pill c"><i></i>DAY3 Railay + 镜湖</span>
+                <span class="pill w"><i></i>DAY4 还车赶机</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bottombar">
+            <div class="hint" id="hintText">第 1 / 8 页 · 左右方向键翻页；或横向滑动。</div>
+            <div class="progress" id="progress" aria-label="进度"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="s2" aria-label="DAY1 抵达日">
+      <div class="frame">
+        <div class="blob a" aria-hidden="true"></div>
+        <div class="blob b" aria-hidden="true"></div>
+        <div class="content">
+          <div class="topbar">
+            <div class="title">
+              <div class="h">DAY 1 · 5/2 抵达甲米 + 订宏岛团</div>
+              <div class="s">把风险前置：接送、费用、装备一次确认</div>
+            </div>
+            <div class="meta">
+              <span class="tag a"><span class="dot"></span>入住：Aonang Dugong</span>
+              <span class="tag c"><span class="dot"></span>晚餐：Family</span>
+              <span class="tag w"><span class="dot"></span>任务：订宏岛团</span>
+            </div>
+          </div>
+
+          <div class="grid">
+            <div class="card">
+              <div class="hd">
+                <div class="h">时间轴</div>
+                <div class="k">按缓冲执行</div>
+              </div>
+              <div class="bd">
+                <ul class="list">
+                  <li class="item">
+                    <div class="time">16:50</div>
+                    <div class="txt">DMK → KBV 航班<div class="sub">落地：出机场 30–60 分钟；KBV → 奥南 40–60 分钟</div></div>
+                  </li>
+                  <li class="item">
+                    <div class="time">18:30</div>
+                    <div class="txt">办理入住（弹性）<div class="sub">先放行李、补水、简单休整</div></div>
+                  </li>
+                  <li class="item">
+                    <div class="time">19:30</div>
+                    <div class="txt">订宏岛一日游（明天）<div class="sub">代办点或酒店前台；按“注意事项”逐条确认</div></div>
+                  </li>
+                  <li class="item">
+                    <div class="time">晚餐</div>
+                    <div class="txt">Family Thai Food &amp; Seafood<div class="sub">到达日省心一餐，吃完就回去休息</div></div>
+                  </li>
+                </ul>
+                <div class="pills">
+                  <span class="pill a"><i></i>今晚目标：把明天锁定</span>
+                  <span class="pill c"><i></i>准备：防晒 / 防水袋 / 晕船药</span>
+                  <span class="pill w"><i></i>预订注意：含接送/码头费/装备/饮用水</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="stack">
+              <div class="hero" style="min-height: 56%;">
+                <img src="图片/RailayBeach.jpg" alt="甲米海岸氛围" loading="lazy" />
+                <div class="overlay" aria-hidden="true"></div>
+                <div class="cap">
+                  <h1>轻量开局</h1>
+                  <p>今天不拼景点：把精力留给明天的海上主线。</p>
+                </div>
+              </div>
+              <div class="card">
+                <div class="hd">
+                  <div class="h">宏岛一日游预订注意事项</div>
+                  <div class="k">今晚问清楚，明天省心玩</div>
+                </div>
+                <div class="bd">
+                  <ul class="list">
+                    <li class="item">
+                      <div class="time">含什么</div>
+                      <div class="txt">接送 / 午餐 / 浮潜装备 / 饮用水是否包含<div class="sub">团费 900B 常见，但内容差别很大</div></div>
+                    </li>
+                    <li class="item">
+                      <div class="time">收什么</div>
+                      <div class="txt">国家公园费 300B 是否另付；是否另收码头费/杂费<div class="sub">常见额外 50–100B/人</div></div>
+                    </li>
+                    <li class="item">
+                      <div class="time">接哪里</div>
+                      <div class="txt">接送是否覆盖酒店区域；集合点与时间<div class="sub">避免明早临时找车</div></div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bottombar">
+            <div class="hint">到达日不拼景点：你们要的是“状态在线”，不是“打卡数量”。</div>
+            <div class="progress" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="s3" aria-label="DAY2 宏岛">
+      <div class="frame">
+        <div class="blob a" aria-hidden="true"></div>
+        <div class="blob b" aria-hidden="true"></div>
+        <div class="content">
+          <div class="topbar">
+            <div class="title">
+              <div class="h">DAY 2 · 5/3 宏岛拼团出海</div>
+              <div class="s">省心省脑，集中出片</div>
+            </div>
+            <div class="meta">
+              <span class="tag a"><span class="dot"></span>08:30 接人</span>
+              <span class="tag s"><span class="dot"></span>09:30–15:00 出海</span>
+              <span class="tag c"><span class="dot"></span>晚餐：Kodam</span>
+            </div>
+          </div>
+
+          <div class="grid">
+            <div class="card">
+              <div class="hd">
+                <div class="h">时间轴</div>
+                <div class="k">按团为准</div>
+              </div>
+              <div class="bd">
+                <ul class="list">
+                  <li class="item">
+                    <div class="time">08:30</div>
+                    <div class="txt">酒店接人<div class="sub">提前 10 分钟到大堂；现金+防晒到位</div></div>
+                  </li>
+                  <li class="item">
+                    <div class="time">09:30</div>
+                    <div class="txt">宏岛行程<div class="sub">观景台 / 泻湖拍照 / 浮潜（以团为准）</div></div>
+                  </li>
+                  <li class="item">
+                    <div class="time">15:30</div>
+                    <div class="txt">回酒店休整<div class="sub">洗澡、避晒、补水，恢复体力</div></div>
+                  </li>
+                  <li class="item">
+                    <div class="time">18:30</div>
+                    <div class="txt">晚餐：Kodam Kitchen<div class="sub">热门时段可能排队，建议提前到</div></div>
+                  </li>
+                  <li class="item">
+                    <div class="time">21:00</div>
+                    <div class="txt">晚间：Upbeat Bar Ao Nang<div class="sub">轻松收尾，别太晚</div></div>
+                  </li>
+                </ul>
+                <div class="pills">
+                  <span class="pill a"><i></i>先上观景台再下海</span>
+                  <span class="pill c"><i></i>手机防水袋+系绳</span>
+                  <span class="pill w"><i></i>薄外套：船上风大</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero">
+              <img src="图片/HongIsland.jpg" alt="Hong Island" loading="lazy" />
+              <div class="overlay" aria-hidden="true"></div>
+              <div class="cap">
+                <h1>宏岛：省心出片</h1>
+                <p>把准备做对：防晒、饮水、手机防水袋、晕船药，体验会直接升级。</p>
+                <div class="stickers">
+                  <span class="sticker">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2l2.2 6.7H21l-5.4 3.9 2 6.7-5.6-4-5.6 4 2-6.7L3 8.7h6.8L12 2z"/></svg>
+                    拍照重点：泻湖与观景台
+                  </span>
+                  <span class="sticker">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 3c4.4 0 8 3.6 8 8 0 2.8-1.5 5.3-3.7 6.7L12 22l-4.3-4.3A7.97 7.97 0 0 1 4 11c0-4.4 3.6-8 8-8zm0 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg>
+                    现金：门票 300B/人（若不含）
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bottombar">
+            <div class="hint">今天的目标：玩得舒服、拍得好看、晚上恢复体力（为了明天的骑行日）。</div>
+            <div class="progress" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="s4" aria-label="DAY3 Railay + 镜湖">
+      <div class="frame">
+        <div class="blob a" aria-hidden="true"></div>
+        <div class="blob b" aria-hidden="true"></div>
+        <div class="content">
+          <div class="topbar">
+            <div class="title">
+              <div class="h">DAY 3 · 5/4 Railay + 镜湖 + 摩托 24h</div>
+              <div class="s">这天最满：用优先级保证体验</div>
+            </div>
+            <div class="meta">
+              <span class="tag a"><span class="dot"></span>必去：Railay</span>
+              <span class="tag c"><span class="dot"></span>必去：镜湖</span>
+              <span class="tag w"><span class="dot"></span>晚餐二选一</span>
+            </div>
+          </div>
+
+          <div class="grid">
+            <div class="card">
+              <div class="hd">
+                <div class="h">优先级路线</div>
+                <div class="k">先稳再加</div>
+              </div>
+              <div class="bd">
+                <div class="pills">
+                  <span class="pill a"><i></i>必去：Railay 沙滩</span>
+                  <span class="pill c"><i></i>必去：Klong Root 镜湖</span>
+                  <span class="pill b"><i></i>选去：Railay 攀岩</span>
+                  <span class="pill w"><i></i>二选一：观景餐厅 / 日落点</span>
+                </div>
+                <ul class="list">
+                  <li class="item">
+                    <div class="time">09:00</div>
+                    <div class="txt">奥南码头 → Railay<div class="sub">长尾船往返，现场购票</div></div>
+                  </li>
+                  <li class="item">
+                    <div class="time">可选</div>
+                    <div class="txt">Railay 攀岩体验<div class="sub">参考时长 1.5–2 小时；参考价 800–1500B/人（含教练与装备，视套餐）</div></div>
+                  </li>
+                  <li class="item">
+                    <div class="time">11:30</div>
+                    <div class="txt">从 Railay 返回奥南（弹性）<div class="sub">别拖太晚，下午要骑行</div></div>
+                  </li>
+                  <li class="item">
+                    <div class="time">12:30</div>
+                    <div class="txt">租摩托（2辆/24h）<div class="sub">验车拍照；确认押金与归还时间</div></div>
+                  </li>
+                  <li class="item">
+                    <div class="time">13:30</div>
+                    <div class="txt">镜湖划船（必去）<div class="sub">两人一船；下午更舒服</div></div>
+                  </li>
+                </ul>
+                <div class="pills">
+                  <span class="pill r"><i></i>安全：尽量白天骑，避免夜骑长途</span>
+                  <span class="pill a"><i></i>攀岩：现场报或提前 1 天预约，旺季建议提前订</span>
+                  <span class="pill w"><i></i>注意：恐高/手腕不适可直接跳过</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero">
+              <img src="图片/镜湖.jpg" alt="镜湖 Klong Root" loading="lazy" />
+              <div class="overlay" aria-hidden="true"></div>
+              <div class="cap">
+                <h1>镜湖：水面像滤镜</h1>
+                <p>下午到达更舒服：避开正午暴晒，水面更平更容易出片。</p>
+                <div class="stickers">
+                  <span class="sticker">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M7 7h10v10H7V7zm-2 2H3v12a2 2 0 0 0 2 2h12v-2H5V9zm14-6H7a2 2 0 0 0-2 2v2h2V5h12v12h2V5a2 2 0 0 0-2-2z"/></svg>
+                    机位：靠边+低角度
+                  </span>
+                  <span class="sticker">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M3 18h18v2H3v-2zm2-3h14l-2 3H7l-2-3zm2-12h10l2 10H5L7 3z"/></svg>
+                    防晒：帽子+补涂
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bottombar">
+            <div class="hint">5/4 的关键：先完成必去，再决定加不加攀岩与日落，不硬凑全套。</div>
+            <div class="progress" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="s5" aria-label="DAY3 晚餐路线">
+      <div class="frame">
+        <div class="blob a" aria-hidden="true"></div>
+        <div class="blob b" aria-hidden="true"></div>
+        <div class="content">
+          <div class="topbar">
+            <div class="title">
+              <div class="h">DAY 3 · 晚餐路线</div>
+              <div class="s">看时间决定：可二选一，也可顺路串联</div>
+            </div>
+            <div class="meta">
+              <span class="tag c"><span class="dot"></span>建议：看体力/天气</span>
+              <span class="tag w"><span class="dot"></span>策略：时间优先</span>
+              <span class="tag r"><span class="dot"></span>安全：别夜骑长途</span>
+            </div>
+          </div>
+
+          <div class="grid">
+            <div class="card">
+              <div class="hd">
+                <div class="h">怎么走</div>
+                <div class="k">根据时间决定</div>
+              </div>
+              <div class="bd">
+                <div class="pills">
+                  <span class="pill c"><i></i>时间宽裕：先餐厅再日落</span>
+                  <span class="pill a"><i></i>时间一般：二选一</span>
+                  <span class="pill r"><i></i>路况一般：宁可选近的</span>
+                </div>
+                <ul class="list">
+                  <li class="item">
+                    <div class="time">第一站</div>
+                    <div class="txt">Kuan Nom Saow（观景餐厅）<div class="sub">更轻松：先吃饭休息；如时间够，再去日落点</div></div>
+                  </li>
+                  <li class="item">
+                    <div class="time">第二站</div>
+                    <div class="txt">Khaothong Hill（日落点）<div class="sub">更氛围：晴天很顶；与餐厅车程约 20 分钟</div></div>
+                  </li>
+                  <li class="item">
+                    <div class="time">串联</div>
+                    <div class="txt">镜湖结束后若时间充足：先 Kuan Nom Saow → 再 Khaothong Hill 看日落<div class="sub">不够就只选一个终点</div></div>
+                  </li>
+                </ul>
+                <div class="pills">
+                  <span class="pill w"><i></i>原则：以时间为准，不为“打卡”强行赶路</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="hd">
+                <div class="h">视觉对比</div>
+                <div class="k">看图就懂</div>
+              </div>
+              <div class="bd">
+                <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 10px;">
+                  <div class="hero" style="min-height: 100%;">
+                    <img src="图片/KuanNomSaow.jpg" alt="Kuan Nom Saow" loading="lazy" />
+                    <div class="overlay" aria-hidden="true"></div>
+                    <div class="cap">
+                      <h1 style="font-size:22px;">Kuan Nom Saow</h1>
+                      <p>先吃饭更轻松；时间够再出发看日落。</p>
+                    </div>
+                  </div>
+                  <div class="hero" style="min-height: 100%;">
+                    <img src="图片/KhaothongHill.jpg" alt="Khaothong Hill" loading="lazy" />
+                    <div class="overlay" aria-hidden="true"></div>
+                    <div class="cap">
+                      <h1 style="font-size:22px;">Khaothong Hill</h1>
+                      <p>晴天很顶；与餐厅车程约 20 分钟。</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bottombar">
+            <div class="hint">你们的“年轻感”来自节奏：好看的地方停留更久，而不是在路上更久。</div>
+            <div class="progress" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="s6" aria-label="DAY4 返程日">
+      <div class="frame">
+        <div class="blob a" aria-hidden="true"></div>
+        <div class="blob b" aria-hidden="true"></div>
+        <div class="content">
+          <div class="topbar">
+            <div class="title">
+              <div class="h">DAY 4 · 5/5 还车 → 去机场（KBV）</div>
+              <div class="s">按表执行：稳稳赶上 11:55</div>
+            </div>
+            <div class="meta">
+              <span class="tag a"><span class="dot"></span>09:00 还车</span>
+              <span class="tag c"><span class="dot"></span>09:15–09:30 出发</span>
+              <span class="tag w"><span class="dot"></span>11:55 起飞</span>
+            </div>
+          </div>
+
+          <div class="grid">
+            <div class="card">
+              <div class="hd">
+                <div class="h">时间轴（硬缓冲）</div>
+                <div class="k">少一点焦虑，多一点松弛</div>
+              </div>
+              <div class="bd">
+                <ul class="list">
+                  <li class="item">
+                    <div class="time">08:30</div>
+                    <div class="txt">早餐 + 最后补给<div class="sub">不要走太远，避免拖到还车</div></div>
+                  </li>
+                  <li class="item">
+                    <div class="time">09:00</div>
+                    <div class="txt">还车验车 + 取回押金/证件<div class="sub">预留 10–15 分钟；对照取车照片核对</div></div>
+                  </li>
+                  <li class="item">
+                    <div class="time">09:15</div>
+                    <div class="txt">出发去 KBV（建议）<div class="sub">奥南 → KBV 40–60 分钟；目标至少提前 1.5 小时到</div></div>
+                  </li>
+                  <li class="item">
+                    <div class="time">11:55</div>
+                    <div class="txt">KBV → DMK 航班<div class="sub">抵达后进入你们的曼谷段安排</div></div>
+                  </li>
+                </ul>
+                <div class="pills">
+                  <span class="pill a"><i></i>还车前拍一圈视频</span>
+                  <span class="pill w"><i></i>宁可早到机场也别卡点</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero">
+              <img src="图片/结尾.jpg" alt="收尾" loading="lazy" />
+              <div class="overlay" aria-hidden="true"></div>
+              <div class="cap">
+                <h1>把缓冲写死</h1>
+                <p>返程日的专业感：时间、验车、押金、交通一口气做完，心态会很稳。</p>
+                <div class="stickers">
+                  <span class="sticker">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8zm0-6a2 2 0 0 1 2 2v1.1a7.9 7.9 0 0 1 2.6 1.1l.8-.8a2 2 0 1 1 2.8 2.8l-.8.8A7.9 7.9 0 0 1 21 12h1a2 2 0 1 1 0 4h-1.1a7.9 7.9 0 0 1-1.1 2.6l.8.8a2 2 0 1 1-2.8 2.8l-.8-.8A7.9 7.9 0 0 1 14 20.9V22a2 2 0 1 1-4 0v-1.1a7.9 7.9 0 0 1-2.6-1.1l-.8.8a2 2 0 1 1-2.8-2.8l.8-.8A7.9 7.9 0 0 1 3 16H2a2 2 0 1 1 0-4h1.1a7.9 7.9 0 0 1 1.1-2.6l-.8-.8a2 2 0 1 1 2.8-2.8l.8.8A7.9 7.9 0 0 1 10 5.1V4a2 2 0 0 1 2-2z"/></svg>
+                    骑行装备归位
+                  </span>
+                  <span class="sticker">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M9 2h6v2H9V2zM7 6h10l1 16H6L7 6zm3 3v9h2V9h-2zm4 0v9h2V9h-2z"/></svg>
+                    押金当场取回
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bottombar">
+            <div class="hint">最晚也别晚于 09:30 出发去机场；晚了会明显紧张。</div>
+            <div class="progress" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="s7" aria-label="预算与清单">
+      <div class="frame">
+        <div class="blob a" aria-hidden="true"></div>
+        <div class="blob b" aria-hidden="true"></div>
+        <div class="content">
+          <div class="topbar">
+            <div class="title">
+              <div class="h">预算 &amp; 出发前清单</div>
+              <div class="s">这页截图发群里就够用</div>
+            </div>
+            <div class="meta">
+              <span class="tag a"><span class="dot"></span>人均约 4,075 THB</span>
+              <span class="tag w"><span class="dot"></span>机动 100–200 THB</span>
+              <span class="tag c"><span class="dot"></span>清单：海上+骑行</span>
+            </div>
+          </div>
+
+          <div class="grid">
+            <div class="card">
+              <div class="hd">
+                <div class="h">预算（人均 THB）</div>
+                <div class="k">与你原预算一致</div>
+              </div>
+              <div class="bd">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>环节</th>
+                      <th>预估</th>
+                      <th>备注</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>宏岛一日游团费</td>
+                      <td>900</td>
+                      <td>含接送与简餐（以团为准）</td>
+                    </tr>
+                    <tr>
+                      <td>国家公园门票</td>
+                      <td>300</td>
+                      <td>上岛现金支付（若不含）</td>
+                    </tr>
+                    <tr>
+                      <td>Railay 往返船票</td>
+                      <td>150</td>
+                      <td>奥南码头现场购票</td>
+                    </tr>
+                    <tr>
+                      <td>摩托 24h + 油费</td>
+                      <td>175</td>
+                      <td>(300B车费+50B油费)/2人平摊</td>
+                    </tr>
+                    <tr>
+                      <td>镜湖划船费</td>
+                      <td>150</td>
+                      <td>两人一船</td>
+                    </tr>
+                    <tr>
+                      <td>餐饮与酒吧</td>
+                      <td>2,400</td>
+                      <td>含 Family / Kodam / 晚餐二选一及酒吧</td>
+                    </tr>
+                    <tr>
+                      <td class="sum">人均总预算</td>
+                      <td class="sum">约 4,075</td>
+                      <td class="sum">按汇率浮动</td>
+                    </tr>
+                  </tbody>
+                </table>
+                <div class="pills">
+                  <span class="pill w"><i></i>可能加收：50–100B/人（码头费/杂费）</span>
+                  <span class="pill a"><i></i>机动现金：每人 100–200B</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="hd">
+                <div class="h">出发前清单</div>
+                <div class="k">把风险变成确定性</div>
+              </div>
+              <div class="bd">
+                <div class="pills">
+                  <span class="pill s"><i></i>海上：防晒+防水</span>
+                  <span class="pill c"><i></i>骑行：验车+头盔</span>
+                  <span class="pill w"><i></i>现金：门票+杂费</span>
+                </div>
+                <ul class="list">
+                  <li class="item">
+                    <div class="time">海上</div>
+                    <div class="txt">防晒补涂 / 手机防水袋+系绳 / 薄外套 / 晕船药<div class="sub">体验升级的性价比最高组合</div></div>
+                  </li>
+                  <li class="item">
+                    <div class="time">摩托</div>
+                    <div class="txt">取车拍照记录刮痕 / 头盔全程戴 / 尽量白天骑<div class="sub">把“日落点”当成可选项，而不是必做</div></div>
+                  </li>
+                  <li class="item">
+                    <div class="time">时间</div>
+                    <div class="txt">5/5 09:00 前还车，09:15–09:30 出发去机场<div class="sub">返程日按表执行，不临时加点</div></div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="bottombar">
+            <div class="hint">复制本文件可直接投屏讲解；打印模式也已适配。</div>
+            <div class="progress" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const deck = document.getElementById('deck');
+    const slides = Array.from(deck.querySelectorAll('.slide'));
+    const progressEl = document.getElementById('progress');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const hintText = document.getElementById('hintText');
+
+    function clamp(n, a, b){ return Math.max(a, Math.min(b, n)); }
+    function pageIndex(){
+      const x = deck.scrollLeft;
+      const w = deck.clientWidth || 1;
+      return clamp(Math.round(x / w), 0, slides.length - 1);
+    }
+    function go(i){
+      const w = deck.clientWidth || 1;
+      deck.scrollTo({ left: i * w, behavior: 'smooth' });
+    }
+    function renderProgress(){
+      progressEl.innerHTML = '';
+      slides.forEach((s, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'pbtn';
+        b.setAttribute('aria-label', `第 ${i + 1} 页`);
+        b.addEventListener('click', () => go(i));
+        progressEl.appendChild(b);
+      });
+      sync();
+    }
+    function sync(){
+      const i = pageIndex();
+      const dots = Array.from(progressEl.querySelectorAll('.pbtn'));
+      dots.forEach((d, idx) => d.setAttribute('aria-current', String(idx === i)));
+      prevBtn.disabled = i === 0;
+      nextBtn.disabled = i === slides.length - 1;
+      const id = slides[i]?.id;
+      if (id) history.replaceState(null, '', `#${id}`);
+      if (hintText) hintText.textContent = `第 ${i + 1} / ${slides.length} 页 · 左右方向键翻页；或横向滑动。`;
+    }
+    prevBtn.addEventListener('click', () => go(pageIndex() - 1));
+    nextBtn.addEventListener('click', () => go(pageIndex() + 1));
+    deck.addEventListener('scroll', () => window.requestAnimationFrame(sync), { passive: true });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') go(pageIndex() + 1);
+      if (e.key === 'ArrowLeft') go(pageIndex() - 1);
+    });
+    window.addEventListener('resize', () => go(pageIndex()));
+    (function goFromHash(){
+      const h = (location.hash || '').slice(1);
+      if (!h) return;
+      const i = slides.findIndex(s => s.id === h);
+      if (i >= 0) go(i);
+    })();
+    renderProgress();
+  </script>
+</body>
+</html>
